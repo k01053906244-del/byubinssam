@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFE999" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="뷰비서 다정쌤" />
+  <title>뷰비서 다정쌤 — 나연이 전용 AI 과외교사</title>
+
+  <!-- Pretendard & Friendly Rounded Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX (LaTeX Math Rendering) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Cropper.js (1-Problem Precision Cropping) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+
+  <!-- Marked.js & DOMPurify (Safe Structured Rendering) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <path d="M18 4L21.6 12.1L30.4 13L23.8 18.8L25.8 27.5L18 22.9L10.2 27.5L12.2 18.8L5.6 13L14.4 12.1L18 4Z" fill="#FFD166" stroke="#6E4E2E" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="15" cy="17.5" r="1.2" fill="#4A3525"/>
+            <circle cx="21" cy="17.5" r="1.2" fill="#4A3525"/>
+            <path d="M16 20.5C16.8 21.5 19.2 21.5 20 20.5" stroke="#4A3525" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M10 8.5L18 5L26 8.5L18 11.5L10 8.5Z" fill="#4E6E9E" stroke="#3A2D24" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">뷰비서 다정쌤</span>
+      </div>
+      <div class="header-actions">
+        <button class="api-pill" id="headerApiStatus" title="API 연결 상태">
+          <span class="status-dot"></span>
+          <span class="status-text">API 설정</span>
+        </button>
+        <button class="icon-btn" id="headerProfileBtn" aria-label="내 정보">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="app-main" id="appMain">
+
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section class="tab-panel active" id="tab-home">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <div class="hero-confetti" aria-hidden="true">✦ ✧ ★ 💛</div>
+          <h1 class="hero-greeting" id="heroGreeting">나연아, 오늘도 힘내자! 할 수 있어! 💛</h1>
+          <p class="hero-sub">모르는 문제가 막혀도 괜찮아, 선생님이랑 같이 풀면 돼.</p>
+          <div class="dday-pill" id="ddayPill">
+            <span>🎯</span>
+            <span id="ddayText">수능 완주 페이스 | D-342 (내신에서 정시까지, 끝까지 완주!)</span>
+          </div>
+        </div>
+
+        <div class="home-body">
+          <!-- Today's Mentor Card -->
+          <div class="mentor-card" id="mentorQuoteCard">
+            <div class="mentor-card-left">
+              <div class="mentor-card-title">오늘의 다정한 멘토 한마디</div>
+              <div class="mentor-bubble" id="mentorQuoteText">
+                “포기하지 않고 한 걸음씩 가면 돼.<br/>선생님이 끝까지 곁에 있을게!”
+              </div>
+              <div class="mentor-badge-row">
+                <span class="mentor-ribbon">✨ 수능 완주 동반자</span>
+                <button class="quote-refresh-btn" id="refreshQuoteBtn" title="다른 응원 보기">다른 응원 ↻</button>
+              </div>
+            </div>
+            <div class="mentor-avatar-wrap">
+              <img src="assets/dajeong_teacher.png" alt="다정쌤 캐릭터" class="mentor-avatar" id="mentorAvatarImg"
+                   onerror="this.style.display='none'; document.getElementById('mentorAvatarFallback').style.display='flex';" />
+              <div class="mentor-avatar-fallback" id="mentorAvatarFallback" style="display:none;">👩‍🏫</div>
+            </div>
+          </div>
+
+          <!-- Primary Question Card -->
+          <div class="primary-action-card">
+            <button class="camera-hero-btn" id="homeCameraBtn">
+              <div class="camera-icon-box">📷</div>
+              <div class="camera-btn-copy">
+                <strong>모르는 문제 사진 찍어 질문하기</strong>
+                <span>교재나 시험지 사진을 찰칵 찍어봐!<br/>차근차근 친절하게 설명해 줄게.</span>
+              </div>
+            </button>
+            <div class="action-sub-row">
+              <button class="sub-action-btn" id="homeTextBtn">
+                <span>✏️</span> 직접 입력해서 물어보기
+              </button>
+              <button class="sub-action-btn" id="homeGalleryBtn">
+                <span>🖼️</span> 갤러리에서 불러오기
+              </button>
+            </div>
+          </div>
+
+          <!-- 2x2 Quick Menu Grid -->
+          <div class="quick-grid">
+            <button class="quick-card" id="quickSolveBtn">
+              <div class="quick-icon bg-warm-yellow">📝</div>
+              <div class="quick-title">단계별 일관된 풀이</div>
+              <div class="quick-desc">이해될 때까지 차근차근,<br/>일관된 정석 풀이</div>
+            </button>
+            <button class="quick-card" id="quickNotesBtn">
+              <div class="quick-icon bg-soft-blue">🔍</div>
+              <div class="quick-title">나의 오답 & 개념 연구소</div>
+              <div class="quick-desc">틀린 문제 모아보고,<br/>핵심 개념 쏙쏙 복습</div>
+            </button>
+            <button class="quick-card" id="quickTalkBtn">
+              <div class="quick-icon bg-soft-coral">💬</div>
+              <div class="quick-title">다정한 1:1 질문방</div>
+              <div class="quick-desc">막히는 부분은 언제든<br/>편하게 물어봐!</div>
+            </button>
+            <button class="quick-card" id="quickPaceBtn">
+              <div class="quick-icon bg-soft-mint">📈</div>
+              <div class="quick-title">수능 완주 페이스메이커</div>
+              <div class="quick-desc">학습 현황 체크 &<br/>따뜻한 맞춤 응원</div>
+            </button>
+          </div>
+
+          <!-- Bottom Tip Card -->
+          <div class="tip-section">
+            <h2 class="section-heading">오늘의 공부 응원 & 꿀팁</h2>
+            <div class="tip-card">
+              <div class="tip-heart">💛</div>
+              <div class="tip-content">
+                <div class="tip-title">💡 다정쌤의 응원 한마디</div>
+                <p id="dailyTipText">“수학은 한 번에 이해되지 않아도 괜찮아. 같이 연구하다 보면 반드시 열릴 거야. 할 수 있어!”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SOLVE (문제 질문) ==================== -->
+      <section class="tab-panel" id="tab-solve">
+        <div class="panel-pad">
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-title">문제 질문하기 📷</h2>
+              <p class="panel-sub">모르는 1문제만 깔끔하게 오려 올려줘!</p>
+            </div>
+            <button class="ghost-pill-btn" id="newQuestionBtn" style="display:none;">+ 새 문제</button>
+          </div>
+
+          <!-- Input Composer Card -->
+          <div class="card composer-card" id="composerCard">
+            <!-- Subject Selector -->
+            <div class="field-label">과목 선택 <span class="label-hint">(전 과목 지원)</span></div>
+            <div class="chip-row" id="subjectChips">
+              <button class="chip active" data-subject="자동 판별">✨ 자동 판별</button>
+              <button class="chip" data-subject="수학">📐 수학(대수·미적·확통)</button>
+              <button class="chip" data-subject="국어">📖 국어</button>
+              <button class="chip" data-subject="영어">🔤 영어</button>
+              <button class="chip" data-subject="탐구">🌍 탐구·한국사</button>
+            </div>
+
+            <!-- Photo Upload Triggers -->
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+            <input type="file" id="galleryInput" accept="image/*" hidden />
+
+            <div class="upload-zone" id="uploadZone">
+              <div class="upload-buttons">
+                <button class="upload-btn primary-soft" id="triggerCameraBtn">
+                  <span class="u-ico">📸</span>
+                  <span>카메라로 찍기</span>
+                </button>
+                <button class="upload-btn" id="triggerGalleryBtn">
+                  <span class="u-ico">🖼️</span>
+                  <span>앨범에서 선택</span>
+                </button>
+              </div>
+              <p class="upload-hint">💡 PC에서는 화면 캡처 후 <strong>Ctrl+V</strong>로 바로 붙여넣기도 돼요!</p>
+            </div>
+
+            <!-- Cropped Image Preview -->
+            <div class="cropped-preview-wrap" id="croppedPreviewWrap" style="display:none;">
+              <img id="croppedPreviewImg" alt="자른 문제 사진" />
+              <div class="preview-actions">
+                <button class="mini-btn" id="recropBtn">✂️ 다시 자르기</button>
+                <button class="mini-btn danger" id="removeImgBtn">🗑️ 사진 삭제</button>
+              </div>
+            </div>
+
+            <!-- Optional Text Question -->
+            <div class="field-label" style="margin-top:14px;">궁금한 점이나 문제 글로 쓰기 <span class="label-hint">(선택)</span></div>
+            <textarea id="questionTextInput" class="text-input" rows="3"
+              placeholder="예: 15번 문제인데 중간까지 풀다가 막혔어! / 또는 사진 없이 문제를 직접 적어도 돼요."></textarea>
+
+            <!-- Submit & Demo Buttons -->
+            <button class="primary-cta-btn" id="submitSolveBtn">
+              <span>💛 다정쌤에게 풀이 부탁하기</span>
+            </button>
+
+            <div class="demo-row">
+              <button class="demo-link-btn" id="demoLogBtn">✨ 15번(로그·손글씨) 예시 보기</button>
+              <button class="demo-link-btn" id="demoTrigBtn">✨ 11번(삼각함수 그래프) 예시 보기</button>
+            </div>
+          </div>
+
+          <!-- Loading Card -->
+          <div class="card loading-card" id="solveLoadingCard" style="display:none;">
+            <div class="spinner-ring"></div>
+            <strong id="loadingTitle">다정쌤이 문제를 꼼꼼히 읽고 있어요...</strong>
+            <p id="loadingSub">조건과 그래프를 먼저 확인하고, 암산 없이 차근차근 정리하는 중이에요 💛</p>
+          </div>
+
+          <!-- 6-Card Structured Answer Container -->
+          <div class="solution-area" id="solutionArea" style="display:none;">
+            <!-- Cropped problem thumbnail strip -->
+            <div class="sol-problem-strip" id="solProblemStrip" style="display:none;">
+              <img id="solProblemThumb" alt="질문한 문제" />
+              <div class="sol-problem-meta">
+                <span class="subject-badge" id="solSubjectBadge">대수</span>
+                <span class="saved-badge" id="solSavedBadge">📒 오답노트 자동 저장됨</span>
+              </div>
+            </div>
+
+            <!-- 6 Consistent Cards Rendered Here -->
+            <div id="sixCardContainer" class="six-card-container"></div>
+
+            <!-- Verification Result Banner (appears after 2nd check) -->
+            <div id="verifyResultBox" class="verify-result-box" style="display:none;"></div>
+
+            <!-- Action & Verification Bar -->
+            <div class="action-toolbar">
+              <button class="tool-btn verify" id="verifyAnswerBtn">🧮 다시 한 번 검산해 줘</button>
+              <button class="tool-btn edit" id="fixConditionBtn">✏️ 문제 인식이 틀렸어요</button>
+              <button class="tool-btn practice" id="similarProblemBtn">🧩 비슷한 연습문제 1개</button>
+            </div>
+
+            <!-- Inline Condition Correction Box -->
+            <div class="correction-box" id="correctionBox" style="display:none;">
+              <div class="field-label">어떤 숫자나 조건이 다르게 읽혔나요?</div>
+              <textarea id="correctionInput" class="text-input" rows="2" placeholder="예: a^3이 아니라 a^2이고, c는 양수야"></textarea>
+              <div class="correction-actions">
+                <button class="mini-btn" id="cancelCorrectionBtn">취소</button>
+                <button class="mini-btn primary" id="applyCorrectionBtn">수정해서 다시 풀기</button>
+              </div>
+            </div>
+
+            <!-- One-Click Step Re-explain Chips -->
+            <div class="followup-section">
+              <div class="followup-header">
+                <strong>💬 헷갈리는 부분 이어서 물어보기</strong>
+                <span>방금 문제를 기억한 채로 답해줄게!</span>
+              </div>
+              <div class="quick-step-chips" id="quickStepChips"></div>
+
+              <!-- Follow-up Chat Thread -->
+              <div class="chat-thread" id="solveChatThread"></div>
+
+              <!-- Follow-up Input Bar -->
+              <div class="chat-input-wrap">
+                <input type="file" id="followupImgInput" accept="image/*" hidden />
+                <button class="attach-btn" id="followupAttachBtn" title="추가 풀이 사진 첨부">📎</button>
+                <input type="text" id="followupTextInput" class="chat-text-input"
+                  placeholder="예: Step 2에서 왜 3/2가 됐어?" />
+                <button class="send-btn" id="followupSendBtn">전송</button>
+              </div>
+              <div class="followup-img-chip" id="followupImgChip" style="display:none;">
+                <span>🖼️ 추가 사진 첨부됨</span>
+                <button id="clearFollowupImgBtn">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: WRONG NOTES (오답 노트) ==================== -->
+      <section class="tab-panel" id="tab-notes">
+        <div class="panel-pad">
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-title">나의 오답 & 개념 연구소 📒</h2>
+              <p class="panel-sub">질문한 문제와 추가 대화가 모두 쌓여요.</p>
+            </div>
+            <span class="count-badge" id="notesCountBadge">0문제</span>
+          </div>
+
+          <!-- Filters -->
+          <div class="chip-row" id="notesSubjectFilter">
+            <button class="chip active" data-filter="전체">전체</button>
+            <button class="chip" data-filter="수학">📐 수학</button>
+            <button class="chip" data-filter="국어">📖 국어</button>
+            <button class="chip" data-filter="영어">🔤 영어</button>
+            <button class="chip" data-filter="탐구">🌍 탐구</button>
+          </div>
+          <div class="notes-filter-bar">
+            <input type="search" id="notesSearchInput" class="search-input" placeholder="단원명이나 내용으로 검색..." />
+            <button class="toggle-review-btn" id="toggleUnreviewedBtn">미복습만</button>
+          </div>
+
+          <!-- Notes List -->
+          <div id="notesList" class="notes-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: MENTOR TALK (멘토 톡) ==================== -->
+      <section class="tab-panel" id="tab-talk">
+        <div class="panel-pad talk-layout">
+          <div class="panel-header-row">
+            <div>
+              <h2 class="panel-title">다정한 1:1 질문방 💬</h2>
+              <p class="panel-sub">개념 질문부터 공부 고민까지 편하게 털어놔!</p>
+            </div>
+            <button class="ghost-pill-btn" id="clearTalkBtn">대화 비우기</button>
+          </div>
+
+          <div class="talk-starters" id="talkStarters">
+            <button class="starter-pill" data-msg="오늘 공부가 너무 안 잡히고 불안해 😢">오늘 공부가 안 잡혀 😢</button>
+            <button class="starter-pill" data-msg="로그 성질 핵심 공식만 헷갈리지 않게 한 번에 정리해 줘!">로그 공식 한눈에 정리</button>
+            <button class="starter-pill" data-msg="삼각함수 그래프 주기와 평행이동 보는 법 쉽게 알려줘!">삼각함수 그래프 쉽게 보기</button>
+          </div>
+
+          <div class="chat-thread mentor-thread" id="mentorTalkThread"></div>
+
+          <div class="chat-input-wrap">
+            <input type="text" id="mentorTalkInput" class="chat-text-input"
+              placeholder="다정쌤에게 편하게 말해봐..." />
+            <button class="send-btn" id="mentorTalkSendBtn">전송</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: PROFILE & SETTINGS (내 정보) ==================== -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="panel-pad">
+          <h2 class="panel-title">내 정보 & 페이스메이커 👤</h2>
+          <p class="panel-sub">나연이 맞춤 설정과 수능 완주 현황이에요.</p>
+
+          <!-- Pacemaker Dashboard Card -->
+          <div class="card pace-card">
+            <div class="card-section-title">📈 수능 완주 페이스메이커</div>
+            <div class="pace-stats-grid">
+              <div class="stat-box">
+                <div class="stat-num" id="statTotalSolved">0</div>
+                <div class="stat-label">함께 푼 문제</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="statReviewed">0</div>
+                <div class="stat-label">복습 완료</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="statDday">D-342</div>
+                <div class="stat-label">수능까지</div>
+              </div>
+            </div>
+            <div class="subject-bars" id="subjectBars"></div>
+          </div>
+
+          <!-- Gemini API Settings Card -->
+          <div class="card settings-card">
+            <div class="card-section-title">🔑 Gemini API 연결 설정</div>
+            <p class="settings-desc">
+              Google AI Studio에서 발급받은 API 키를 한 번만 넣으면 기기에 안전하게 저장돼요.
+            </p>
+            <div class="field-label">Gemini API 키</div>
+            <div class="api-input-row">
+              <input type="password" id="apiKeyInput" class="text-input" placeholder="AIzaSy..." autocomplete="off" />
+              <button class="mini-btn" id="toggleApiVisBtn">보기</button>
+            </div>
+
+            <div class="field-label" style="margin-top:12px;">AI 풀이 모드 (일관성 온도 0.15 고정)</div>
+            <select id="modelSelect" class="select-input">
+              <option value="gemini-3.5-flash-lite">⚡ 빠른 정석 모드 (gemini-3.5-flash-lite · 추천)</option>
+              <option value="gemini-3.5-flash">🧠 정밀 풀이 모드 (gemini-3.5-flash)</option>
+              <option value="gemini-3.5-pro">🏆 최고난도 추론 모드 (gemini-3.5-pro)</option>
+            </select>
+
+            <div class="settings-btn-row">
+              <button class="primary-cta-btn small" id="saveSettingsBtn">설정 저장하기</button>
+              <button class="secondary-cta-btn small" id="testApiBtn">연결 테스트</button>
+            </div>
+            <div id="apiTestResult" class="api-test-msg"></div>
+          </div>
+
+          <!-- Family Lock Security Card -->
+          <div class="card settings-card">
+            <div class="card-section-title">🔒 우리 가족 전용 잠금 (보안 설정)</div>
+            <p class="settings-desc">
+              비밀번호를 설정하면 우리 가족만 앱을 열어볼 수 있어요. API 키는 서버나 코드에 저장되지 않고 오직 이 기기 안에만 안전하게 보관됩니다.
+            </p>
+            <div class="field-label">가족 비밀번호 (숫자 4~6자리)</div>
+            <div class="api-input-row">
+              <input type="password" id="familyPinInput" class="text-input" inputmode="numeric" maxlength="6" placeholder="예: 1234" autocomplete="off" />
+              <button class="mini-btn primary" id="savePinBtn">잠금 설정</button>
+              <button class="mini-btn danger" id="clearPinBtn" style="display:none;">잠금 해제</button>
+            </div>
+            <div id="pinStatusMsg" class="api-test-msg"></div>
+          </div>
+
+          <!-- Student Profile Card -->
+          <div class="card settings-card">
+            <div class="card-section-title">💛 나연이 맞춤 설정</div>
+            <div class="field-label">학생 이름</div>
+            <input type="text" id="studentNameInput" class="text-input" value="나연" />
+
+            <div class="field-label" style="margin-top:12px;">수능 목표 날짜 (D-Day 자동 계산)</div>
+            <input type="date" id="examDateInput" class="text-input" />
+
+            <div class="field-label" style="margin-top:12px;">다정쌤 목표 문구</div>
+            <input type="text" id="goalPhraseInput" class="text-input" value="내신에서 정시까지, 끝까지 완주!" />
+
+            <button class="primary-cta-btn small" id="saveProfileBtn" style="margin-top:12px;">프로필 적용하기</button>
+          </div>
+
+          <!-- Backup / Restore Card -->
+          <div class="card settings-card">
+            <div class="card-section-title">💾 오답노트 백업 & 복원</div>
+            <p class="settings-desc">휴대폰을 바꾸거나 브라우저를 정리하기 전에 오답노트를 파일로 안전하게 보관할 수 있어요.</p>
+            <div class="settings-btn-row">
+              <button class="secondary-cta-btn small" id="exportNotesBtn">📤 오답노트 내보내기</button>
+              <button class="secondary-cta-btn small" id="importNotesBtn">📥 오답노트 불러오기</button>
+              <input type="file" id="importNotesInput" accept="application/json" hidden />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom 5-Tab Navigation -->
+    <nav class="bottom-nav" aria-label="메인 메뉴">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-ico">🏠</span>
+        <span class="nav-label">홈</span>
+      </button>
+      <button class="nav-item" data-tab="solve">
+        <span class="nav-ico">📷</span>
+        <span class="nav-label">문제 질문</span>
+      </button>
+      <button class="nav-item" data-tab="notes">
+        <span class="nav-ico">📒</span>
+        <span class="nav-label">오답 노트</span>
+      </button>
+      <button class="nav-item" data-tab="talk">
+        <span class="nav-ico">💬</span>
+        <span class="nav-label">멘토 톡</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <span class="nav-ico">👤</span>
+        <span class="nav-label">내 정보</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== CROPPER MODAL ==================== -->
+  <div class="modal-backdrop" id="cropModal" style="display:none;">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <strong>✂️ 모르는 1문제만 네모로 잘라줘!</strong>
+        <button class="modal-close" id="closeCropModalBtn">✕</button>
+      </div>
+      <div class="crop-stage">
+        <img id="cropTargetImg" alt="자르기 대상 이미지" />
+      </div>
+      <div class="crop-controls">
+        <button class="mini-btn" id="cropRotateBtn">↻ 90° 회전</button>
+        <button class="mini-btn" id="cropResetBtn">↺ 초기화</button>
+        <button class="primary-cta-btn small" id="cropConfirmBtn">이 영역으로 결정! 💛</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FAMILY PIN LOCK OVERLAY ==================== -->
+  <div class="pin-lock-overlay" id="pinLockOverlay" style="display:none;">
+    <div class="pin-lock-card">
+      <div class="pin-lock-icon">🔒</div>
+      <h2>뷰비서 다정쌤 가족 잠금</h2>
+      <p>우리 가족 전용 비밀번호(4자리)를 입력해 주세요 💛</p>
+      <input type="password" id="pinUnlockInput" class="pin-input" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" />
+      <label class="pin-remember-row">
+        <input type="checkbox" id="pinRememberCheck" checked />
+        <span>이 기기에서는 잠금 기억하기</span>
+      </label>
+      <button class="primary-cta-btn small" id="pinUnlockBtn">잠금 풀기</button>
+      <div id="pinUnlockErr" class="pin-err-msg"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastEl"></div>
+
+  <!-- App Modules -->
+  <script src="js/storage.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/cropper-handler.js"></script>
+  <script src="js/gemini-client.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

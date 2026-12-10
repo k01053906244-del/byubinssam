@@ -1,0 +1,22 @@
+# Sensitive / local env files — NEVER commit
+env사용삭제/
+.env
+.env.*
+*.env.txt
+
+# Workspace internal planning & temp files
+.tmp/
+directives/
+execution/
+AGENTS.md
+FIRST Prompt.txt
+시행착오노트.txt
+제작스토리.txt
+resources/ui_mockup.jpg
+
+# OS / Editor / Node / Firebase cache
+.DS_Store
+Thumbs.db
+node_modules/
+.firebase/
+firebase-debug.log

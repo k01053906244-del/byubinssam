@@ -1,0 +1,29 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".gitignore",
+      "**/.*",
+      "**/node_modules/**",
+      "env사용삭제/**",
+      ".tmp/**",
+      "directives/**",
+      "execution/**",
+      "resources/**",
+      "AGENTS.md",
+      "FIRST Prompt.txt",
+      "시행착오노트.txt",
+      "제작스토리.txt"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(js|css|html)",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      }
+    ]
+  }
+}
